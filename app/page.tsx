@@ -5,7 +5,7 @@ export default function Home() {
       <header className="flex items-center justify-between border-b px-8 py-5">
         <a href="#home" className="flex items-center">
   <img
-    src="/logo.png"
+    src="/logo.jpg"
     alt="Kaushal Sahu Studio"
     className="h-20 w-20 object-contain"
   />
