@@ -7,7 +7,7 @@ export default function Home() {
   <img
     src="/logo.png"
     alt="Kaushal Sahu Studio"
-    className="h-16 w-16 object-contain"
+    className="h-20 w-20 object-contain"
   />
 </a>
 
