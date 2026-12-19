@@ -3,9 +3,13 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-white text-gray-900">
       <header className="flex items-center justify-between border-b px-8 py-5">
-        <h1 className="text-2xl font-bold tracking-tight">
-          KAUSHAL SAHU STUDIO
-        </h1>
+        <a href="#home" className="flex items-center">
+  <img
+    src="/logo.png"
+    alt="Kaushal Sahu Studio"
+    className="h-16 w-16 object-contain"
+  />
+</a>
 
         <nav className="hidden gap-8 md:flex">
           <a href="#home">Home</a>
