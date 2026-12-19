@@ -1,5 +1,5 @@
-
 "use client";
+
 
 import { useState } from "react";
 
@@ -28,7 +28,17 @@ const metafabPosts = [
     image: "/portfolio/metafab-roofing-rain-comparison.webp",
   },
 ];
-
+const metafabVideos = [
+  { title: "METAFAB Video 1", video: "/videos/metafab.mp4" },
+  { title: "METAFAB Video 2", video: "/videos/metafab video 1.mp4" },
+  { title: "METAFAB Video 3", video: "/videos/metafab video 2.mp4" },
+  { title: "METAFAB Video 4", video: "/videos/metafab video 3.mp4" },
+  { title: "METAFAB Video 5", video: "/videos/metafab video 4.mp4" },
+  { title: "METAFAB Video 6", video: "/videos/metafab video 5.mp4" },
+  { title: "METAFAB Video 7", video: "/videos/metafab video 6.mp4" },
+  { title: "METAFAB Video 8", video: "/videos/metafab video 7.mp4" },
+  { title: "METAFAB Video 9", video: "/videos/metafab video 8.mp4" },
+];
 export default function Portfolio() {
   const [client, setClient] = useState<Client>("robot");
   const [category, setCategory] = useState<Category>("posts");
@@ -36,8 +46,13 @@ export default function Portfolio() {
   const projects = client === "metafab" && category === "posts"
     ? metafabPosts
     : [];
+const videos = client === "metafab" && category === "videos"
+  ? metafabVideos
+  : [];
 
-  return (
+console.log("CLIENT:", client, "CATEGORY:", category, "VIDEOS:", videos.length);
+
+return (
     <section id="work" className="bg-gray-50 px-6 py-24">
       <div className="mx-auto max-w-7xl">
 
@@ -109,43 +124,75 @@ export default function Portfolio() {
           </button>
         </div>
 
-        {projects.length > 0 ? (
-          <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
-            {projects.map((project) => (
-              <article
-                key={project.title}
-                className="overflow-hidden rounded-2xl bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
-              >
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="h-[420px] w-full object-cover"
-                />
-                <div className="p-5">
-                  <p className="text-xs font-semibold tracking-widest text-gray-400">
-                    {client === "metafab" ? "METAFAB · POST DESIGN" : "POST DESIGN"}
-                  </p>
-                  <h3 className="mt-2 text-lg font-bold">
-                    {project.title}
-                  </h3>
-                </div>
-              </article>
-            ))}
-          </div>
-        ) : (
-          <div className="rounded-2xl border border-dashed border-gray-300 bg-white px-6 py-20 text-center">
-            <h3 className="text-2xl font-bold">
-              {category === "posts" ? "Posts Coming Soon" : "Videos Coming Soon"}
-            </h3>
-            <p className="mx-auto mt-3 max-w-md text-gray-500">
-              {client === "robot"
-                ? "Robot Power Tools projects will be added here."
-                : "METAFAB video projects will be added here."}
+        
+{category === "posts" ? (
+  projects.length > 0 ? (
+    <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+      {projects.map((project) => (
+        <article
+          key={project.title}
+          className="overflow-hidden rounded-2xl bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+        >
+          <img
+            src={project.image}
+            alt={project.title}
+            className="h-[420px] w-full object-cover"
+          />
+          <div className="p-5">
+            <p className="text-xs font-semibold tracking-widest text-gray-400">
+              METAFAB · POST DESIGN
             </p>
+            <h3 className="mt-2 text-lg font-bold">
+              {project.title}
+            </h3>
           </div>
-        )}
-
-      </div>
-    </section>
+        </article>
+      ))}
+    </div>
+  ) : (
+    <div className="rounded-2xl border border-dashed border-gray-300 bg-white px-6 py-20 text-center">
+      <h3 className="text-2xl font-bold">Posts Coming Soon</h3>
+      <p className="mx-auto mt-3 max-w-md text-gray-500">
+        Projects will be added here.
+      </p>
+    </div>
+  )
+) : (
+  videos.length > 0 ? (
+    <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+      {videos.map((item) => (
+        <article
+          key={item.title}
+          className="overflow-hidden rounded-2xl bg-white shadow-sm"
+        >
+          <video
+            src={item.video}
+            controls
+            preload="metadata"
+            playsInline
+            className="w-full aspect-video bg-black object-contain"
+          />
+          <div className="p-5">
+            <p className="text-xs font-semibold tracking-widest text-gray-400">
+              METAFAB · AI VIDEO
+            </p>
+            <h3 className="mt-2 text-lg font-bold">
+              {item.title}
+            </h3>
+          </div>
+        </article>
+      ))}
+    </div>
+  ) : (
+    <div className="rounded-2xl border border-dashed border-gray-300 bg-white px-6 py-20 text-center">
+      <h3 className="text-2xl font-bold">Videos Coming Soon</h3>
+      <p className="mx-auto mt-3 max-w-md text-gray-500">
+        Videos will be added here.
+      </p>
+    </div>
+  )
+)}
+    </div>
+  </section>
   );
 }
