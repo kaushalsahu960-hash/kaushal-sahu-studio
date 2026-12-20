@@ -29,7 +29,7 @@ const metafabPosts = [
   },
 ];
 const metafabVideos = [
-  { title: "METAFAB Video 1", video: "/videos/metafab.mp4" },
+  { title: "METAFAB Video 1", video: "https://udweftejonpaezhvdpjh.supabase.co/storage/v1/object/public/studio-videos/metafab%20.mp4" },
   { title: "METAFAB Video 2", video: "/videos/metafab video 1.mp4" },
   { title: "METAFAB Video 3", video: "/videos/metafab video 2.mp4" },
   { title: "METAFAB Video 4", video: "/videos/metafab video 3.mp4" },
