@@ -30,7 +30,7 @@ const metafabPosts = [
 ];
 const metafabVideos = [
   { title: "METAFAB Video 1", video: "https://udweftejonpaezhvdpjh.supabase.co/storage/v1/object/public/studio-videos/metafab%20.mp4" },
-  { title: "METAFAB Video 2", video: "/videos/metafab video 1.mp4" },
+  { title: "METAFAB Video 2", video: "https://udweftejonpaezhvdpjh.supabase.co/storage/v1/object/public/studio-videos/metafab%20video%202.mp4" },
   { title: "METAFAB Video 3", video: "/videos/metafab video 2.mp4" },
   { title: "METAFAB Video 4", video: "/videos/metafab video 3.mp4" },
   { title: "METAFAB Video 5", video: "/videos/metafab video 4.mp4" },
@@ -133,19 +133,21 @@ return (
           key={project.title}
           className="overflow-hidden rounded-2xl bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
         >
-          <img
-            src={project.image}
-            alt={project.title}
-            className="h-[420px] w-full object-cover"
-          />
-          <div className="p-5">
-            <p className="text-xs font-semibold tracking-widest text-gray-400">
-              METAFAB · POST DESIGN
-            </p>
-            <h3 className="mt-2 text-lg font-bold">
-              {project.title}
-            </h3>
-          </div>
+         <img
+  src={project.image}
+  alt={project.title}
+  className="block w-full h-auto object-contain"
+/>
+<div className="p-5">
+  <p className="text-xs font-semibold tracking-widest text-gray-400">
+    METAFAB · POST DESIGN
+  </p>
+  <h3 className="mt-2 text-lg font-bold">
+    {project.title}
+  </h3>
+</div>
+
+  
         </article>
       ))}
     </div>
@@ -166,12 +168,12 @@ return (
           className="overflow-hidden rounded-2xl bg-white shadow-sm"
         >
           <video
-            src={item.video}
-            controls
-            preload="metadata"
-            playsInline
-            className="w-full aspect-video bg-black object-contain"
-          />
+  src={item.video}
+  controls
+  preload="metadata"
+  playsInline
+  className="block w-full h-auto bg-black"
+/>
           <div className="p-5">
             <p className="text-xs font-semibold tracking-widest text-gray-400">
               METAFAB · AI VIDEO
