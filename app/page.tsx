@@ -44,12 +44,26 @@ export default function Home() {
           creative digital experiences for modern brands.
         </p>
 
-        <a
-          href="#work"
-          className="mt-10 inline-block rounded-full bg-black px-8 py-4 text-white"
-        >
-          Explore Our Work →
-        </a>
+        
+<div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+  <a
+    href="#contact"
+    className="group inline-flex items-center gap-3 rounded-full bg-black px-8 py-4 font-semibold text-white shadow-xl shadow-black/20 ring-4 ring-black/10 transition-all duration-300 animate-pulse hover:-translate-y-1 hover:scale-105 hover:bg-gray-800 hover:shadow-2xl hover:shadow-black/30"
+  >
+    Get a Quote / Start Your Project
+    <span className="text-xl transition-transform duration-300 group-hover:translate-x-2">
+      →
+    </span>
+  </a>
+
+  <a
+    href="#work"
+    className="rounded-full border border-gray-300 px-8 py-4 font-semibold text-gray-900 transition-all duration-300 hover:-translate-y-1 hover:border-black hover:bg-gray-100"
+  >
+    Explore Our Work →
+  </a>
+</div>
+
       </section>
 
       <section id="services" className="bg-gray-950 px-8 py-24 text-white">
